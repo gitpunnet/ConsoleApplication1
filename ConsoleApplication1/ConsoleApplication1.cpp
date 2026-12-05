@@ -1,30 +1,34 @@
 #include <iostream>
+#include<vector>
 #include <random>
 #include <string>
 #include <chrono>
 
+bool is_leap_year(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
 int get_days_of_week(int days, int month, int year) {
-    static int t[] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
-    year -= month < 3;
-    return (year + (year / 4) - (year / 100) + (year / 400) + t[month - 1] + days) % 7;
+    int no_of_days[] = {31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31,is_leap_year(year) ? 29 : 28};
+    int sakamoto[12];
+    sakamoto[0] = 0;
+    for (int i = 1; i < 12; i++) {
+        sakamoto[i] = (sakamoto[i - 1] + no_of_days[i - 1]) % 7;
+    }
+    if (month < 3) {
+        year -= 1;
+    } // what is purpose of this part of syntax
+    int sakamoto_index = (month + 9) % 12;
+    return (year + (year / 4) - (year / 100) + (year / 400)+ sakamoto[sakamoto_index] + days + 2) % 7;
 }
 
 int get_days_in_moth(int month, int year) {
-    if (month == 2) {
-        bool is_leap_year = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0); 
-        return is_leap_year ? 29 : 28;
-        //if (is_leap_year) {
-        //    return 29; // It's a leap year
-        //}
-        //else {
-        //    return 28; // It's a normal year
-        //}
-    }
-    if (month == 4 || month == 6 || month == 9 || month == 11) {
+    switch (month) {
+    case 2: 
+        return is_leap_year(year) ? 29 : 30;
+    case 4: case 6: case 9: case 11:
         return 30;
-
-    }
-    else {
+    case 1: case 3: case 5: case 7: case 8: case 10:
         return 31;
     }
 }
@@ -38,11 +42,11 @@ int main()
     auto gap = now.time_since_epoch();
     auto seconds = std::chrono::duration_cast<std::chrono::seconds>(gap).count();
 
-    int current_year = 1970 + (seconds / (365.2425 * 24 * 60 * 60));
+    int current_year = 1970 + ( seconds / (365.2425 * 24 * 60 * 60));
     std::string month[] = { "","January","February","March","April","May","June","July","August","September","October","November","December"};
     std::string days_of_week[] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
     
-    std::uniform_int_distribution<int> distribution_y(0, current_year);
+    std::uniform_int_distribution<int> distribution_y(2020, current_year);
     std::uniform_int_distribution<int> distribution_m(1, 12);
 
     int random_year = distribution_y(gen);
