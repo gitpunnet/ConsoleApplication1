@@ -11,7 +11,7 @@ int get_days_of_week(int days, int month, int year) {
 
 int get_days_in_moth(int month, int year) {
     if (month == 2) {
-        bool is_leap_year = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        bool is_leap_year = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0); 
         return is_leap_year ? 29 : 28;
         //if (is_leap_year) {
         //    return 29; // It's a leap year

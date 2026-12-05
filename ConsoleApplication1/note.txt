@@ -1,0 +1,6 @@
+                                                    {CHANGES}
+
+1) Get seperate boolen is_leap_year function
+
+2) try to remove: and calculate by modifying code.
+static int t[] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
