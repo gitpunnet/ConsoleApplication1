@@ -9,7 +9,24 @@ bool is_leap_year(int year) {
 }
 
 int get_days_of_week(int days, int month, int year) {
-    int no_of_days[] = {31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31,is_leap_year(year) ? 29 : 28};
+
+    int no_of_days[12];
+
+    for (int i = 0; i < 5; i += 2) {
+        no_of_days[i] = 31;
+    }
+    for (int i = 1; i < 4; i += 2) {
+        no_of_days[i] = 30;
+    }
+    for (int i = 5; i < 11; i += 2) {
+        no_of_days[i] = 31;
+    }
+    for (int i = 6; i < 10; i += 2) {
+        no_of_days[i] = 30;
+    }
+    no_of_days[10] = 31;
+    no_of_days[11] = is_leap_year(year) ? 29 : 28;
+
     int sakamoto[12];
     sakamoto[0] = 0;
     for (int i = 1; i < 12; i++) {
